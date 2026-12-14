@@ -53,7 +53,7 @@ it('walks a large breach through assessment, notices and closing', function () {
     Livewire::test(ViewBreach::class, ['record' => $breach->getKey()])
         ->assertActionHidden('close')
         ->callAction('assess', ['notification_required' => true, 'assessment' => 'Unencrypted account numbers.'])
-        ->assertHasNoActionErrors();
+        ->assertHasNoFormErrors();
 
     Livewire::test(ViewBreach::class, ['record' => $breach->getKey()])
         ->callAction('notifyResidents', ['at' => '2026-11-16 10:00:00']);
